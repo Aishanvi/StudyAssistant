@@ -17,12 +17,12 @@ def study_assistant(question,persona):
       model="gemini-3.5-flash-lite",
       config=types.GenerateContentConfig(
           system_instruction=system_prompt,
-          temperature=0,
-          max_output_tokens=200
+          temperature=0.5,
+          max_output_tokens=1024
       ),
       contents=question
   )
-  return response
+  return response.text
 
 demo=gr.Interface(
     fn=study_assistant,
